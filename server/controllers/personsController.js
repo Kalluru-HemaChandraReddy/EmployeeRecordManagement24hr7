@@ -214,7 +214,7 @@ async function deletePerson(req, res, next) {
     if (person.folder_name) {
       const folderPath = path.join(uploadDir, person.folder_name);
       if (fs.existsSync(folderPath)) {
-        // Node >=14 supports rmSync; fallback to recursive unlink if needed
+        
         fs.rmSync(folderPath, { recursive: true, force: true });
       }
     }
